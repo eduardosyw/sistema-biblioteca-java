@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__conteudo">
+      <h1>📚 Sistema de Biblioteca</h1>
+      <nav class="abas" role="tablist">
+        <button class="aba ativa" data-aba="livros" role="tab">Livros</button>
+        <button class="aba" data-aba="usuarios" role="tab">Usuários</button>
+        <button class="aba" data-aba="emprestimos" role="tab">Empréstimos</button>
+        <button class="aba" data-aba="multas" role="tab">Multas <span id="badge-multas" class="contador" hidden></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- LIVROS -->
+    <section id="livros" class="painel ativo">
+      <form id="form-livro" class="cartao form">
+        <h2>Cadastrar livro</h2>
+        <div class="grade">
+          <label>Título <input name="titulo" required maxlength="200"></label>
+          <label>Autor <input name="autor" required maxlength="120"></label>
+          <label>ISBN <input name="isbn" required maxlength="20"></label>
+          <label>Exemplares <input name="exemplares" type="number" min="1" value="1" required></label>
+        </div>
+        <button class="btn" type="submit">Cadastrar</button>
+      </form>
+      <div class="cartao">
+        <h2>Acervo</h2>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Título</th><th>Autor</th><th>ISBN</th><th>Disponíveis</th><th></th></tr></thead>
+            <tbody id="tabela-livros"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- USUÁRIOS -->
+    <section id="usuarios" class="painel">
+      <form id="form-usuario" class="cartao form">
+        <h2>Cadastrar usuário</h2>
+        <div class="grade">
+          <label>Nome <input name="nome" required maxlength="120"></label>
+          <label>E-mail <input name="email" type="email" required maxlength="120"></label>
+          <label>Tipo
+            <select name="tipo">
+              <option value="ALUNO">Aluno (14 dias, até 3 livros)</option>
+              <option value="PROFESSOR">Professor (30 dias, até 5 livros)</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn" type="submit">Cadastrar</button>
+      </form>
+      <div class="cartao">
+        <h2>Usuários</h2>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Nome</th><th>E-mail</th><th>Tipo</th><th>Prazo</th><th>Limite</th><th></th></tr></thead>
+            <tbody id="tabela-usuarios"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPRÉSTIMOS -->
+    <section id="emprestimos" class="painel">
+      <form id="form-emprestimo" class="cartao form">
+        <h2>Novo empréstimo</h2>
+        <div class="grade">
+          <label>Usuário <select name="usuarioId" id="select-usuario" required></select></label>
+          <label>Livro <select name="livroId" id="select-livro" required></select></label>
+        </div>
+        <button class="btn" type="submit">Emprestar</button>
+      </form>
+      <div class="cartao">
+        <div class="cartao__topo">
+          <h2>Empréstimos</h2>
+          <label class="check"><input type="checkbox" id="so-ativos"> Mostrar apenas ativos</label>
+        </div>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Usuário</th><th>Livro</th><th>Emprestado em</th><th>Devolver até</th><th>Situação</th><th></th></tr></thead>
+            <tbody id="tabela-emprestimos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MULTAS -->
+    <section id="multas" class="painel">
+      <div class="cartao">
+        <h2>Multas</h2>
+        <p class="dica">Cobrança automática de R$ 1,00 por dia de atraso, gerada na devolução. Quem tem multa pendente não pode pegar novos livros.</p>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Usuário</th><th>Livro</th><th>Dias de atraso</th><th>Valor</th><th>Situação</th><th></th></tr></thead>
+            <tbody id="tabela-multas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
